@@ -3,42 +3,42 @@ libiconv是一个跨平台的提供转码函数的开源库，它提供了一个
 首先，到官网下载最新版的libiconv库：http://ftp.gnu.org/pub/gnu/libiconv/ ;我编译时为1.14版，libiconv-1.14.tar.gz，解压该文件到linux系统中指定目录，然后把其中的源文件全部放到jni文件中。首先在linux环境中进行配置，即首先对libiconv库执行configure，生产linux环境下的config.h文件，因为这样生产的config.h里面定义了很多linux平台下的宏，安装方法：首先，$./configure，然后$make,然后构建Android.mk文件放到jni目录中。
 Android.mk文件内容：
 
-LOCAL_PATH:= $(call my-dir)
-#libiconv.so
-include $(CLEAR_VARS)
-LOCAL_MODULE := libiconv
-LOCAL_CFLAGS := \
-  -Wno-multichar \
-  -DANDROID \
-  -DLIBDIR="c" \
-  -DBUILDING_LIBICONV \
-  -DIN_LIBRARY
-
-LOCAL_SRC_FILES := \
-  libcharset/lib/localcharset.c \
-  lib/iconv.c \
-  lib/relocatable.c
-
-LOCAL_C_INCLUDES += \
-  $(LOCAL_PATH)/include \
-  $(LOCAL_PATH)/libcharset \
-  $(LOCAL_PATH)/lib \
-  $(LOCAL_PATH)/libcharset/include \
-  $(LOCAL_PATH)/srclib
-include $(BUILD_SHARED_LIBRARY)
-
-#test
-include $(CLEAR_VARS)
-LOCAL_MODULE :=genutf8
-
-LOCAL_SRC_FILES := tests/genutf8.c
-LOCAL_C_INCLUDES += \
-  $(LOCAL_PATH)/include \
-  $(LOCAL_PATH)/libcharset \
-  $(LOCAL_PATH)/lib \
-  $(LOCAL_PATH)/libcharset/include \
-  $(LOCAL_PATH)/srclib LOCAL_SHARED_LIBRARIES := libiconv
-include $(BUILD_EXECUTABLE)
+    LOCAL_PATH:= $(call my-dir)
+    #libiconv.so
+    include $(CLEAR_VARS)
+    LOCAL_MODULE := libiconv
+    LOCAL_CFLAGS := \
+      -Wno-multichar \
+      -DANDROID \
+      -DLIBDIR="c" \
+      -DBUILDING_LIBICONV \
+      -DIN_LIBRARY
+    
+    LOCAL_SRC_FILES := \
+      libcharset/lib/localcharset.c \
+      lib/iconv.c \
+      lib/relocatable.c
+    
+    LOCAL_C_INCLUDES += \
+      $(LOCAL_PATH)/include \
+      $(LOCAL_PATH)/libcharset \
+      $(LOCAL_PATH)/lib \
+      $(LOCAL_PATH)/libcharset/include \
+      $(LOCAL_PATH)/srclib
+    include $(BUILD_SHARED_LIBRARY)
+    
+    #test
+    include $(CLEAR_VARS)
+    LOCAL_MODULE :=genutf8
+    
+    LOCAL_SRC_FILES := tests/genutf8.c
+    LOCAL_C_INCLUDES += \
+      $(LOCAL_PATH)/include \
+      $(LOCAL_PATH)/libcharset \
+      $(LOCAL_PATH)/lib \
+      $(LOCAL_PATH)/libcharset/include \
+      $(LOCAL_PATH)/srclib LOCAL_SHARED_LIBRARIES := libiconv
+    include $(BUILD_EXECUTABLE)
 
 执行编译 $ndk-build
 
