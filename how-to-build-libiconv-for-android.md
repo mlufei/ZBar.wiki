@@ -44,15 +44,15 @@ Android.mk文件内容：
 
 1、编译时提示：
 
-libiconv-1.14/jni/libcharset/lib/localcharset.c:51:24: error: langinfo.h: No such file or directory
+    libiconv-1.14/jni/libcharset/lib/localcharset.c:51:24: error: langinfo.h: No such file or directory
 
 解决方法：
 
 修改目录文件libcharset/config.h的宏定义，禁止该宏定义：
 
-/* Define if you haveand nl_langinfo(CODESET). */
-
-#define HAVE_LANGINFO_CODESET 0
+    /* Define if you haveand nl_langinfo(CODESET). */
+    
+    #define HAVE_LANGINFO_CODESET 0
 
 2、提示错误：
 
