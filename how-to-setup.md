@@ -20,8 +20,11 @@
 然后退出到 jni 目录下，执行 ndk-build ICONV_SRC=libiconv-1.14 进行编译
 
 【问题 1】 libiconv 编译错误
+
 【解决方法】 参见 how to build libiconv for android
 
 【问题 2】 zbarjni.c:25:18: fatal error: zbar.h
+
 【解决方法】
+
      修改 Android.mk 文件中 zbarjni.c 的头文件包含的位置
